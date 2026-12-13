@@ -1,66 +1,32 @@
-# Preprocessed Dataset for Multimodal TUG Assessment
+# Two-Stage Multimodal Timed Up and Go (TUG) Assessment Framework
 
 ## Overview
 
-This directory contains two preprocessed datasets developed for research on automated Timed Up and Go (TUG) assessment using skeleton-based deep learning and multimodal data fusion.
+This repository accompanies research on a two-stage multimodal framework for automated Timed Up and Go (TUG) assessment using CNN-BiLSTM and machine learning.
 
-The datasets support two experimental configurations of the CNN-BiLSTM framework:
+The proposed framework consists of two stages:
 
-1. **Skeleton + Context with Attention Fusion**
-2. **Skeleton-Only**
+- **Stage 1 — TUG Phase Classification:** Identification of five TUG movement phases using skeleton-based CNN-BiLSTM models with contextual feature integration.
+- **Stage 2 — Fall Risk Prediction:** Classification of TUG-derived fall risk categories using learned skeleton embeddings, environmental context, and physiological features, evaluated through fully nested Leave-One-Subject-Out Cross-Validation (LOSO-CV).
 
-Both datasets have undergone preprocessing and feature preparation for their respective experimental configurations. The original raw data are not included in this repository.
+## Dataset Availability
 
-## Dataset Files
+The multimodal dataset used in this study is available through IEEE DataPort.
 
-### 1. Multimodal Dataset — Skeleton + Context with Attention Fusion
+**TUG-STEP Multimodal Dataset**
 
-**Filename:** `multimodal_fall_risk_dataset.csv`
+The dataset includes skeletal motion, temporal, environmental, and participant-level data for TUG-based fall risk assessment.
 
-[View Dataset](https://github.com/yudhiardiyanto/TUGT-CONTEXTAWARE-CNN-BiLSTM/blob/main/dataset/multimodal_fall_risk_dataset.csv)
+[![IEEE DataPort](https://img.shields.io/badge/Dataset-IEEE%20DataPort-00629B)](https://ieee-dataport.org/documents/tug-step-multimodal-dataset-skeleton-temporal-environmental-and-participant-data-fall)
 
-This dataset was prepared using the **Skeleton + Context with Attention Fusion** model configuration.
+For dataset access, detailed descriptions, data organization, and usage instructions, please visit:
 
-The approach integrates skeleton-based movement representations with contextual information through an attention-based fusion mechanism. It is intended to support the investigation of contextual information in automated TUG assessment.
+**[Access the Dataset on IEEE DataPort](https://ieee-dataport.org/documents/tug-step-multimodal-dataset-skeleton-temporal-environmental-and-participant-data-fall)**
 
-The dataset is provided in its processed form for subsequent analysis and evaluation.
+## Citation
 
-### 2. Skeleton-Only Dataset
+If you use this dataset in your research, please cite the corresponding dataset publication available on IEEE DataPort.
 
-**Filename:** `skeleton_only_full_multimodal_83cols.csv`
+## Disclaimer
 
-[View Dataset](https://github.com/yudhiardiyanto/TUGT-CONTEXTAWARE-CNN-BiLSTM/blob/main/dataset/skeleton_only_full_multimodal_83cols.csv)
-
-This dataset was prepared using the **Skeleton-Only** model configuration.
-
-The skeleton-based approach relies on movement representations extracted from skeletal data without incorporating contextual information during the skeleton-only representation-learning stage.
-
-The dataset is intended to support baseline evaluation and comparative analysis against the multimodal attention-fusion configuration.
-
-Although the filename contains the term `full_multimodal_83cols`, it is associated with the Skeleton-Only experimental configuration.
-
-## Data Processing
-
-Both datasets represent processed research data rather than original sensor recordings or raw skeletal measurements.
-
-The processing workflow involves preparing skeletal movement representations and organizing the resulting data for the corresponding experimental configurations.
-
-These datasets are intended to facilitate reproducible research, comparative model evaluation, and further investigation of skeleton-based and context-aware TUG assessment methods.
-
-## Raw Data Availability
-
-**The original raw datasets are not publicly available in this repository.**
-
-Researchers interested in obtaining the original raw data for academic research, methodological verification, or reproducibility studies may contact the **corresponding author**.
-
-Raw data may be made available upon reasonable request, subject to applicable ethical considerations, participant privacy requirements, and data-sharing permissions.
-
-## Research Use and Citation
-
-These datasets are provided for academic and research purposes.
-
-Researchers using these datasets are encouraged to acknowledge the original authors and cite the associated research publication when available.
-
-## Contact
-
-For further information regarding the datasets, preprocessing procedures, or requests for access to the original raw data, please contact the **corresponding author of the associated research study**.
+This framework is intended for research purposes. Fall risk categories are derived from TUG completion time rather than prospectively observed falls. The framework is not intended for clinical diagnosis.
