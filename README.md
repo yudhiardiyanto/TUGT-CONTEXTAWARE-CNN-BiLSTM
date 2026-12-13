@@ -101,10 +101,8 @@ TUGT-CONTEXTAWARE-CNN-BiLSTM/
 ├── dataset/
 │   ├── README.md
 │   └── ... (local data obtained from IEEE DataPort)
-├── preprocessing/
-│   └── ...
-├── stage1_tug_classification/
-│   └── ...
+├── preprocessing and stage1_tug_classification/
+│   └── context_skeleton_split_XYZ_midhip_shoulder3D
 ├── stage2_risk_classification/
 │   └── ...
 ├── explainability/
