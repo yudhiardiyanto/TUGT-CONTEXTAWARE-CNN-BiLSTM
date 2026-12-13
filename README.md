@@ -1,7 +1,5 @@
 # Two-Stage Multimodal Timed Up and Go (TUG) Assessment Framework
 
-**Repository:** [TUGT-CONTEXTAWARE-CNN-BiLSTM](https://github.com/yudhiardiyanto/TUGT-CONTEXTAWARE-CNN-BiLSTM)
-
 ## Overview
 
 This repository accompanies research on a **two-stage multimodal framework** for automated Timed Up and Go (TUG) assessment. The framework first identifies five TUG movement phases from skeletal motion sequences using a convolutional neural network–bidirectional long short-term memory (CNN-BiLSTM) model. It then combines learned skeletal representations with environmental and individual-level measurements to classify **TUG-derived risk categories** using conventional machine-learning classifiers.
@@ -12,42 +10,44 @@ This repository accompanies research on a **two-stage multimodal framework** for
 
 ```mermaid
 flowchart TD
-    subgraph ACQ["1. DATA ACQUISITION"]
-        direction LR
-        A1["A. RGB TUG Videos<br/>RGB video: 30 FPS<br/>Skeleton data: 32 joints / 33 landmarks<br/>Sit–Stand–Walk–Turn–Return"]
-        A2["B. Environmental Sensor Data<br/>Temperature · Humidity · Light intensity<br/>Pressure · GPS location"]
-        A3["C. Physiological, Demographic & Anthropometric Data<br/>Heart rate · SpO₂ · Body temperature<br/>Age · Sex · BMI"]
+    A[RGB TUG videos] --> B[MediaPipe Pose and skeleton preprocessing]
+    C[Environmental context] --> D[Context preprocessing]
+    E[Physiological and individual-level measurements]
+    B --> F[Stage 1: CNN-BiLSTM phase classification]
+    D --> F
+    F --> G[Skeleton Only / Late Fusion / Attention Fusion]
+    G --> H[Five TUG phases and Stage 1 evaluation]
+    B --> O
+    D --> O
+    E --> O
+    subgraph S2[Stage 2: TUG-derived fall risk prediction]
+      subgraph O[Outer LOSO-CV: repeat for all 30 subjects]
+        direction TB
+        O1[29 training subjects and 1 held-out subject]
+        subgraph IN[Inner loop: four-fold stratified subject-level CV]
+          I1[Train separate Skeleton Only encoder on inner-training subjects]
+          I2[Extract inner-training and validation embeddings]
+          I3[Evaluate 5 classifiers and 4 feature configurations]
+          I1 --> I2 --> I3
+        end
+        O1 --> I1
+        I3 --> I4[Select configuration by pooled inner ROC-AUC]
+        O1 --> O2[Train outer-fold Skeleton Only encoder on 29 training subjects]
+        O2 --> O3[Extract outer-training and held-out embeddings]
+        I4 --> O4[Fit selected classifier on outer-training data]
+        O3 --> O4
+        O3 --> O5[Fit all 20 fixed candidates separately]
+        O4 --> O6[Predict held-out subject]
+        O5 --> O7[Predict held-out subject for each candidate]
+      end
+      O6 --> R1[Adaptive evaluation and selection frequency]
+      O7 --> R2[Fixed-candidate evaluation]
+      R1 --> Q[Select configuration for exploratory SHAP]
+      R2 --> Q
+      Q --> SH[Fold-specific SVM-RBF: Skeleton + Physiological]
+      SH --> GL[Global SHAP]
+      SH --> LO[Local SHAP]
     end
-
-    A1 --> EX["2. SKELETON EXTRACTION<br/>MediaPipe Pose: 33 landmarks<br/>(x, y, z coordinates)"]
-    A2 --> CTX["3. CONTEXT DATA ACQUISITION<br/>Time-aligned environmental data<br/>(synchronized with video)"]
-    A3 --> IND["Individual-level measurements"]
-
-    subgraph PRE["4. DATA PREPROCESSING"]
-        direction LR
-        P1["A. Skeleton Preprocessing<br/>Joint selection and normalization<br/>Missing-value handling<br/>Temporal smoothing<br/>30-frame sequence windows (~1 s)<br/>Min–max feature scaling"]
-        P2["B. Context Data Processing<br/>Missing-value handling<br/>Interpolation<br/>Feature scaling (standardization)"]
-    end
-    EX --> P1
-    CTX --> P2
-
-    P1 --> C["STAGE 1: CNN-BiLSTM — Three Model Configurations"]
-    P2 --> C
-    C --> C1["Skeleton Only"]
-    C --> C2["Skeleton + Context: Late Fusion"]
-    C --> C3["Skeleton + Context: Attention Fusion"]
-    C1 --> D["Five TUG movement phases"]
-    C2 --> D
-    C3 --> D
-    D --> E["64-dimensional skeletal embeddings"]
-
-    E --> H["STAGE 2: Feature Configurations (Skeleton Only Embedding)"]
-    P2 --> H
-    IND --> H
-    H --> I["LR / SVM-RBF / RF / GB / MLP"]
-    I --> J["LOSO-CV: TUG-derived HIGH vs LOW/NO"]
-    J --> K["Performance evaluation"]
-    I --> L["SHAP: group-level, global, and individual explanations"]
 ```
 
 ### Stage 1 — TUG phase classification
@@ -55,12 +55,12 @@ flowchart TD
 - Input: skeletal motion sequences from TUG recordings.
 - Model: CNN-BiLSTM evaluated in three configurations: **Skeleton Only**, **Skeleton + Context (Late Fusion)**, and **Skeleton + Context (Attention Fusion)**.
 - Phase labels: **Sit-to-Stand (STS), Walk Out (WO), Turn (TR), Walk In (WI), and Stand-to-Sit (STTS)**.
-- Intermediate output used downstream: **64-dimensional learned skeletal embeddings**. The released code should specify which Stage 1 configuration generated these embeddings.
+- Intermediate output used downstream: **64-dimensional learned skeletal embeddings**. Stage 2 uses the Skeleton Only encoder, trained separately within each inner and outer fold.
 - Intended data split: **70% training, 20% validation, and 10% testing**, using `GroupShuffleSplit` with participant identifiers as groups, **provided this matches the released Stage 1 implementation**. Group splitting does not itself guarantee stratification by phase.
 
 ### Stage 2 — TUG-derived risk classification
 
-Five classifiers are compared: Logistic Regression (LR), radial-basis-function Support Vector Machine (SVM-RBF), Random Forest (RF), Gradient Boosting (GB), and Multi-Layer Perceptron (MLP). Evaluation uses **Leave-One-Subject-Out Cross-Validation (LOSO-CV)** across 30 participants.
+Five classifiers are compared: Logistic Regression (LR), radial-basis-function Support Vector Machine (SVM-RBF), Random Forest (RF), Gradient Boosting (GB), and Multi-Layer Perceptron (MLP). Evaluation uses **fully nested Leave-One-Subject-Out Cross-Validation (LOSO-CV)** across 30 participants, with four-fold stratified subject-level inner CV for adaptive model and feature selection.
 
 Four feature configurations are evaluated:
 
@@ -68,36 +68,26 @@ Four feature configurations are evaluated:
 |---|---|---:|
 | Skeleton | Learned skeletal embeddings | 64 |
 | Skeleton + Context | Skeletal embeddings + environmental context | 68 |
-| Skeleton + Physiological | Skeletal embeddings + Physiological, Demographic & Anthropometric Data variables | 71 |
-| All Features | Skeletal embeddings + context + Physiological, Demographic & Anthropometric Data variables | 75 |
+| Skeleton + Physiological | Skeletal embeddings + Physiological, Demographic & Anthropometric Data variables | 69 |
+| All Features | Skeletal embeddings + context + Physiological, Demographic & Anthropometric Data variables | 73 |
 
 The name **Physiological** is retained for consistency with the experiment, although this group includes physiological, anthropometric, and demographic measurements.
 
-## Dataset
+## Dataset Information
 
-The available Stage 2 dataset is a participant-level CSV with **30 rows and 83 columns** (one row per participant). It contains 20 `HIGH` and 10 `LOW/NO` labels.
+The dataset used in this study is available through IEEE DataPort:
 
-| Field(s) | Description | Stage 2 predictor? |
-|---|---|---|
-| `subject` | Participant identifier | No; used for grouping/evaluation |
-| `duration_STS`, `duration_WO`, `duration_TR`, `duration_WI`, `duration_STTS` | TUG phase durations | **No** |
-| `total_tug_time` | Overall TUG completion time; basis for the study's risk-category definition | **No** |
-| `temperature`, `humidity`, `light_intensity`, `pressure` | Environmental context | Yes |
-| `age`, `height_cm`, `weight_kg`, `bmi`, `body_temperature`, `mean_spo2`, `mean_heart_rate` | Physiological, Demographic & Anthropometric Data | Yes |
-| `skel_emb_000` ... `skel_emb_063` | Learned skeletal embeddings | Yes |
-| `fall_risk` | TUG-derived target label (`HIGH` or `LOW/NO`) | Target only |
+**TUG-STEP: Multimodal Dataset for Fall Risk Assessment**
 
-**Leakage prevention:** Phase durations and `total_tug_time` must not be used as Stage 2 predictors because the target category is defined from TUG completion time. Any preprocessing fitted from data (such as imputation or scaling) should be fitted **within each training fold only**.
+The dataset comprises skeletal motion, temporal, environmental, and participant-level data collected during the Timed Up and Go (TUG) test.
 
-### Dataset placement
+[![IEEE DataPort](https://img.shields.io/badge/Dataset-IEEE%20DataPort-00629B)](https://ieee-dataport.org/documents/tug-step-multimodal-dataset-skeleton-temporal-environmental-and-participant-data-fall)
 
-After verifying that redistribution is permitted and all identifying information has been removed, place the shareable dataset at:
+For detailed dataset descriptions, data organization, access requirements, and usage instructions, please refer to:
 
-```text
-dataset/multimodal_fall_risk_dataset.csv
-```
+**[TUG-STEP Multimodal Dataset – IEEE DataPort](https://ieee-dataport.org/documents/tug-step-multimodal-dataset-skeleton-temporal-environmental-and-participant-data-fall)**
 
-If the raw recordings or other supporting datasets cannot be released, describe their access restrictions and the corresponding-author request procedure in `dataset/README.md`. **Do not upload identifiable videos, personal identifiers, or unconsented health data.**
+For Stage 2, phase durations and total TUG completion time are excluded from the predictor variables to prevent target leakage. Skeleton embeddings are generated independently within the corresponding cross-validation folds using training-only encoders. Data-dependent preprocessing must be fitted on training data only.
 
 ## Repository Layout (Recommended)
 
@@ -110,8 +100,7 @@ TUGT-CONTEXTAWARE-CNN-BiLSTM/
 ├── LICENSE
 ├── dataset/
 │   ├── README.md
-│   ├── data_dictionary.csv
-│   └── multimodal_fall_risk_dataset.csv
+│   └── ... (local data obtained from IEEE DataPort)
 ├── preprocessing/
 │   └── ...
 ├── stage1_tug_classification/
@@ -167,7 +156,7 @@ Do not run the last command until `requirements.txt` exists in the repository.
 
 ### 1. Prepare the data
 
-1. Obtain the shareable participant-level CSV and any permitted Stage 1 skeletal sequence files.
+1. Obtain the participant-level measurements and labeled skeletal sequence files from [IEEE DataPort](https://ieee-dataport.org/documents/tug-step-multimodal-dataset-skeleton-temporal-environmental-and-participant-data-fall), subject to its access terms; the latter are required for fold-specific encoder training.
 2. Verify that `subject` uniquely identifies each participant in the Stage 2 table.
 3. Check column names and the target labels (`HIGH`, `LOW/NO`).
 4. Exclude phase-duration and total-duration columns from Stage 2 feature matrices.
@@ -177,56 +166,82 @@ Do not run the last command until `requirements.txt` exists in the repository.
 1. Preprocess skeletal sequences and construct labeled temporal windows.
 2. Split participants into training, validation, and testing groups according to the **actual released implementation**; the intended target ratio is 70:20:10.
 3. Train and evaluate the CNN-BiLSTM phase classifier.
-4. Export 64-dimensional skeletal embeddings for downstream analysis.
+4. Use the Skeleton Only architecture for Stage 2; regenerate embeddings within each Stage 2 fold rather than reusing a globally trained encoder.
 
 **Command to add:** The Stage 1 training entry point and its arguments must be documented after the corresponding code is uploaded. Do not assume a script named `train.py` exists.
 
 ### 3. Run Stage 2
 
-1. Build the four specified feature configurations.
-2. For each LOSO fold, hold out one participant for testing and train on the other 29.
-3. Fit any imputers/scalers on the training fold only.
-4. Fit the five classifiers and collect out-of-fold predictions.
-5. Calculate accuracy, balanced accuracy, macro-F1, ROC-AUC, and confusion matrices.
+For each of the 30 outer LOSO folds, reserve one participant for testing and use the other 29 for model development.
 
-**Command to add:** Provide the exact runnable script path, command-line arguments, random seeds, and expected output files when the final Stage 2 code is committed. Existing local research scripts may contain Google Drive-specific absolute paths that must be made configurable before public use.
+**Adaptive model selection**
+
+1. Split the outer-training participants into four stratified subject-level inner folds.
+2. Train a separate Skeleton Only CNN-BiLSTM encoder on each inner-training partition and extract embeddings for its training and validation subjects.
+3. Evaluate all 20 classifier–feature combinations. Fit data-dependent preprocessing using training data only.
+4. Select the combination with the highest pooled inner out-of-fold ROC-AUC, using balanced accuracy and macro-F1 sequentially to resolve ties.
+5. Train a separate outer-fold encoder using only the 29 outer-training subjects, with subject-grouped epoch selection followed by retraining on the outer-training data.
+6. Extract outer-training and held-out embeddings, fit the selected classifier on outer-training data, and predict the held-out subject.
+7. Repeat across all outer folds and pool the 30 predictions. Record configuration selection frequencies.
+
+**Fixed-candidate evaluation**
+
+Evaluate all 20 predefined combinations separately across the same 30 outer folds using fold-specific outer encoders and training-only preprocessing. Each combination produces 30 held-out predictions. Report these results separately from adaptive selection.
+
+Encode LOW/NO as 0 and HIGH as 1. Apply a decision threshold of 0.50 to positive-class probabilities. Compute accuracy, balanced accuracy, sensitivity, specificity, macro-F1 and confusion matrices from binary predictions, and ROC-AUC from pooled continuous probabilities.
+
+**Command to add:** Document the actual runnable scripts, arguments, seeds and output files after the final implementation is committed.
 
 ### 4. Generate SHAP explanations
 
-Explain the SVM-RBF classifier with the All-Features configuration, using the appropriate fold-trained models. Produce:
+The selected configuration is **SVM-RBF + Skeleton + Physiological (69 features)**, based on the highest observed fixed-candidate ROC-AUC (0.630) and the highest adaptive selection frequency (16/30 outer folds; 53.3%). SHAP explains the fixed configuration, not the heterogeneous adaptive predictions.
 
-- Feature-group mean absolute SHAP importance, normalized by group feature count.
-- Global feature importance and SHAP summary plots.
-- Individual explanations for representative true-positive, true-negative, false-positive, and false-negative predictions.
+Use the corresponding fold-specific SVM-RBF model for each held-out subject and training-only background data (verify against the released SHAP implementation). Produce:
 
-Interpret SHAP as **model-specific attribution**, not causal evidence or proof of incremental predictive value.
+- Global modality importance using mean summed absolute SHAP values, with optional normalization by feature count.
+- Physiological feature importance and global SHAP beeswarm plots.
+- Local waterfall plots for representative TP, TN, FP and FN cases.
 
-**Command to add:** Publish the validated SHAP script and instructions for reproducing the paper's figures.
+Interpret latent embedding dimensions collectively because independently trained encoders may not share a common latent basis. SHAP describes model attribution, not causality or clinical validity. The configuration was selected after evaluation; explanations are exploratory.
+
+**Command to add:** Publish the validated SHAP script and figure reproduction instructions.
 
 ## Main Reported Results
 
-The following are the reported **Stage 2** results from the study, not independently reproduced by running this repository:
+### Stage 1 — TUG phase classification
 
-| Evaluation setting | Result |
-|---|---:|
-| Participants | 30 |
-| HIGH / LOW/NO labels | 20 / 10 |
-| Cross-validation | 30-fold LOSO-CV |
-| Best observed classifier | SVM-RBF |
-| Best observed feature configurations | Skeleton + Physiological; All Features |
-| ROC-AUC | **0.640** |
-| Accuracy | **0.667** |
-| Balanced accuracy | **0.550** |
+| Model | Accuracy | Macro precision | Macro recall | Macro-F1 |
+|---|---:|---:|---:|---:|
+| Skeleton Only | 0.917 | 0.911 | 0.918 | 0.912 |
+| Late Fusion | 0.940 | 0.937 | 0.938 | 0.936 |
+| Attention Fusion | 0.947 | 0.952 | 0.952 | 0.952 |
 
-Adding environmental context to Skeleton + Physiological did **not** improve the observed SVM-RBF ROC-AUC. In the SHAP analysis, environmental variables had the largest **mean absolute attribution per feature** after group-size normalization; this should not be interpreted as an improvement in predictive accuracy. Given the limited sample size and modest balanced accuracy, findings are exploratory.
+Attention Fusion improved these metrics over Skeleton Only by 3.0, 4.1, 3.4 and 4.0 percentage points, respectively, and over Late Fusion by 0.7, 1.5, 1.4 and 1.6 percentage points.
+
+### Stage 2 — TUG-derived fall risk prediction
+
+| Metric | Fixed SVM-RBF (Skeleton + Physiological) | Adaptive nested LOSO-CV |
+|---|---:|---:|
+| ROC-AUC | 0.630 | 0.415 |
+| Accuracy | 0.700 | 0.600 |
+| Balanced accuracy | 0.575 | 0.500 |
+| Sensitivity | 0.950 | 0.800 |
+| Specificity | 0.200 | 0.200 |
+| TP / TN / FP / FN | 19 / 2 / 8 / 1 | 16 / 2 / 8 / 4 |
+
+The fixed configuration had the highest observed ROC-AUC among 20 candidates; this is not an independent estimate of performance after model selection. SVM-RBF ROC-AUC values for Skeleton, Skeleton + Context, Skeleton + Physiological and All Features were 0.545, 0.555, 0.630 and 0.615, respectively. Environmental context did not improve performance beyond the best observed configuration.
+
+Global SHAP analysis showed aggregated absolute importance of approximately 0.152 for skeleton embeddings and 0.010 for physiological features. Body temperature was the most influential physiological variable. Group totals are affected by feature dimensionality (64 versus 5). Findings remain exploratory given the small cohort, class imbalance and limited adaptive discrimination.
+
+These are manuscript-reported results, not independently reproduced by executing this repository.
 
 ## Reproducibility Checklist
 
 - [ ] Publish the final Stage 1 implementation and its input format.
-- [ ] Publish the final Stage 2 evaluation script with configurable paths.
+- [ ] Publish the final nested and fixed-candidate Stage 2 evaluation scripts with configurable paths.
 - [ ] Publish the validated SHAP analysis script.
-- [ ] Upload an anonymized, redistribution-approved dataset or document access restrictions.
-- [ ] Add a dataset dictionary with measurement units and missing-value conventions.
+- [x] Provide the IEEE DataPort dataset link.
+- [ ] Verify dataset documentation and input compatibility with the released code.
 - [ ] Pin dependency versions in `requirements.txt`.
 - [ ] Record random seeds, splitting logic, model hyperparameters, and environment details.
 - [ ] Verify that clean-environment execution reproduces the manuscript tables and figures.
@@ -234,7 +249,7 @@ Adding environmental context to Skeleton + Physiological did **not** improve the
 
 ## Data Availability
 
-The source code is intended to be made available through this repository. Supporting datasets should be released only where participant consent and applicable data-use permissions allow; otherwise, access arrangements should be specified by the corresponding author. Update this section when the public contents have been verified.
+Dataset information and access instructions are provided in the [TUG-STEP dataset record on IEEE DataPort](https://ieee-dataport.org/documents/tug-step-multimodal-dataset-skeleton-temporal-environmental-and-participant-data-fall). Access and reuse are subject to the terms specified on IEEE DataPort.
 
 ## Citation
 
