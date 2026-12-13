@@ -104,7 +104,7 @@ TUGT-CONTEXTAWARE-CNN-BiLSTM/
 ├── preprocessing and stage1_tug_classification/
 │   └── context_skeleton_split_XYZ_midhip_shoulder3D
 ├── stage2_risk_classification/
-│   └── ...
+│   └── Phase2_NestedLOSO_Inner4Fold
 ├── explainability/
 │   └── SVM_RBF_FIX_22_11_2026
 └── results/
