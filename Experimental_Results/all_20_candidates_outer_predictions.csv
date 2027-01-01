@@ -1,0 +1,601 @@
+fold,subject,feature_set,n_features,model,y_true,prob_high,y_pred
+1,subject01,Skeleton,64,Logistic Regression,1,0.7489101688589072,1
+1,subject01,Skeleton,64,SVM (RBF),1,0.7587419852000492,1
+1,subject01,Skeleton,64,Random Forest,1,0.6501229182898726,1
+1,subject01,Skeleton,64,Gradient Boosting,1,0.8595688308033479,1
+1,subject01,Skeleton,64,MLP,1,0.8992446101951029,1
+1,subject01,Skeleton + Context,68,Logistic Regression,1,0.7881847774803804,1
+1,subject01,Skeleton + Context,68,SVM (RBF),1,0.712397376456055,1
+1,subject01,Skeleton + Context,68,Random Forest,1,0.7331123576751657,1
+1,subject01,Skeleton + Context,68,Gradient Boosting,1,0.8046202863642189,1
+1,subject01,Skeleton + Context,68,MLP,1,0.990795944318043,1
+1,subject01,Skeleton + Physiological,69,Logistic Regression,1,0.7881833791899092,1
+1,subject01,Skeleton + Physiological,69,SVM (RBF),1,0.7270393635261201,1
+1,subject01,Skeleton + Physiological,69,Random Forest,1,0.6545690249136059,1
+1,subject01,Skeleton + Physiological,69,Gradient Boosting,1,0.8595688308033479,1
+1,subject01,Skeleton + Physiological,69,MLP,1,0.9812977193229114,1
+1,subject01,All Features,73,Logistic Regression,1,0.8012306613704169,1
+1,subject01,All Features,73,SVM (RBF),1,0.6811555920280516,1
+1,subject01,All Features,73,Random Forest,1,0.6774949391649449,1
+1,subject01,All Features,73,Gradient Boosting,1,0.8046202863642189,1
+1,subject01,All Features,73,MLP,1,0.9899602984358525,1
+2,subject02,Skeleton,64,Logistic Regression,1,0.9656593572190896,1
+2,subject02,Skeleton,64,SVM (RBF),1,0.6029709534116874,1
+2,subject02,Skeleton,64,Random Forest,1,0.7485436024678737,1
+2,subject02,Skeleton,64,Gradient Boosting,1,0.960505658385192,1
+2,subject02,Skeleton,64,MLP,1,0.9999997442783791,1
+2,subject02,Skeleton + Context,68,Logistic Regression,1,0.9775158417014618,1
+2,subject02,Skeleton + Context,68,SVM (RBF),1,0.5145242386702736,1
+2,subject02,Skeleton + Context,68,Random Forest,1,0.716762238408729,1
+2,subject02,Skeleton + Context,68,Gradient Boosting,1,0.974153645134659,1
+2,subject02,Skeleton + Context,68,MLP,1,0.9999989735816309,1
+2,subject02,Skeleton + Physiological,69,Logistic Regression,1,0.9987040980441788,1
+2,subject02,Skeleton + Physiological,69,SVM (RBF),1,0.5683990612022767,1
+2,subject02,Skeleton + Physiological,69,Random Forest,1,0.7087367137676992,1
+2,subject02,Skeleton + Physiological,69,Gradient Boosting,1,0.960389298639294,1
+2,subject02,Skeleton + Physiological,69,MLP,1,0.9999977055485311,1
+2,subject02,All Features,73,Logistic Regression,1,0.9993285436442252,1
+2,subject02,All Features,73,SVM (RBF),1,0.5,1
+2,subject02,All Features,73,Random Forest,1,0.7361916331907048,1
+2,subject02,All Features,73,Gradient Boosting,1,0.9815985527933349,1
+2,subject02,All Features,73,MLP,1,0.9999815027504992,1
+3,subject03,Skeleton,64,Logistic Regression,1,0.02354916219631398,0
+3,subject03,Skeleton,64,SVM (RBF),1,0.6747354777183895,1
+3,subject03,Skeleton,64,Random Forest,1,0.7227052800877172,1
+3,subject03,Skeleton,64,Gradient Boosting,1,0.8239735056273593,1
+3,subject03,Skeleton,64,MLP,1,0.0008400694724750801,0
+3,subject03,Skeleton + Context,68,Logistic Regression,1,0.060818783588752166,0
+3,subject03,Skeleton + Context,68,SVM (RBF),1,0.6695779337990663,1
+3,subject03,Skeleton + Context,68,Random Forest,1,0.6807203849521268,1
+3,subject03,Skeleton + Context,68,Gradient Boosting,1,0.7607712793076442,1
+3,subject03,Skeleton + Context,68,MLP,1,0.015117899797643093,0
+3,subject03,Skeleton + Physiological,69,Logistic Regression,1,0.016453427273960236,0
+3,subject03,Skeleton + Physiological,69,SVM (RBF),1,0.7009251265997941,1
+3,subject03,Skeleton + Physiological,69,Random Forest,1,0.652469669163806,1
+3,subject03,Skeleton + Physiological,69,Gradient Boosting,1,0.7754555220539466,1
+3,subject03,Skeleton + Physiological,69,MLP,1,0.005184912807199769,0
+3,subject03,All Features,73,Logistic Regression,1,0.034007124635295614,0
+3,subject03,All Features,73,SVM (RBF),1,0.6912086154392588,1
+3,subject03,All Features,73,Random Forest,1,0.5923674973623938,1
+3,subject03,All Features,73,Gradient Boosting,1,0.7338655628489639,1
+3,subject03,All Features,73,MLP,1,0.0010224057290906731,0
+4,subject04,Skeleton,64,Logistic Regression,0,0.5539256058947318,1
+4,subject04,Skeleton,64,SVM (RBF),0,0.7705798350662105,1
+4,subject04,Skeleton,64,Random Forest,0,0.5610873697808455,1
+4,subject04,Skeleton,64,Gradient Boosting,0,0.8296302638495674,1
+4,subject04,Skeleton,64,MLP,0,8.417819911181149e-05,0
+4,subject04,Skeleton + Context,68,Logistic Regression,0,0.5262940877503053,1
+4,subject04,Skeleton + Context,68,SVM (RBF),0,0.7727197685150391,1
+4,subject04,Skeleton + Context,68,Random Forest,0,0.5807132922212365,1
+4,subject04,Skeleton + Context,68,Gradient Boosting,0,0.8635089741011911,1
+4,subject04,Skeleton + Context,68,MLP,0,0.15198739282229018,0
+4,subject04,Skeleton + Physiological,69,Logistic Regression,0,0.8132867314555239,1
+4,subject04,Skeleton + Physiological,69,SVM (RBF),0,0.7705091294270163,1
+4,subject04,Skeleton + Physiological,69,Random Forest,0,0.5973092111132224,1
+4,subject04,Skeleton + Physiological,69,Gradient Boosting,0,0.8765832726801203,1
+4,subject04,Skeleton + Physiological,69,MLP,0,0.9999827266331082,1
+4,subject04,All Features,73,Logistic Regression,0,0.7761143026758289,1
+4,subject04,All Features,73,SVM (RBF),0,0.7682751801661274,1
+4,subject04,All Features,73,Random Forest,0,0.6181953326147749,1
+4,subject04,All Features,73,Gradient Boosting,0,0.7656437792696007,1
+4,subject04,All Features,73,MLP,0,0.9989698752344861,1
+5,subject05,Skeleton,64,Logistic Regression,1,0.7549112598699003,1
+5,subject05,Skeleton,64,SVM (RBF),1,0.5155538664021796,1
+5,subject05,Skeleton,64,Random Forest,1,0.7899409350031055,1
+5,subject05,Skeleton,64,Gradient Boosting,1,0.9601367064094332,1
+5,subject05,Skeleton,64,MLP,1,0.9988592467975972,1
+5,subject05,Skeleton + Context,68,Logistic Regression,1,0.9513288445512681,1
+5,subject05,Skeleton + Context,68,SVM (RBF),1,0.5168290406838425,1
+5,subject05,Skeleton + Context,68,Random Forest,1,0.7883986161357407,1
+5,subject05,Skeleton + Context,68,Gradient Boosting,1,0.9622063877865151,1
+5,subject05,Skeleton + Context,68,MLP,1,0.9999548494326479,1
+5,subject05,Skeleton + Physiological,69,Logistic Regression,1,0.8177975098527341,1
+5,subject05,Skeleton + Physiological,69,SVM (RBF),1,0.4727087944390591,0
+5,subject05,Skeleton + Physiological,69,Random Forest,1,0.7505747749599369,1
+5,subject05,Skeleton + Physiological,69,Gradient Boosting,1,0.9601367064094332,1
+5,subject05,Skeleton + Physiological,69,MLP,1,0.9954499745613921,1
+5,subject05,All Features,73,Logistic Regression,1,0.9566095514656393,1
+5,subject05,All Features,73,SVM (RBF),1,0.4674621358096538,0
+5,subject05,All Features,73,Random Forest,1,0.8073815060914833,1
+5,subject05,All Features,73,Gradient Boosting,1,0.9622063877865151,1
+5,subject05,All Features,73,MLP,1,0.9999927289146169,1
+6,subject06,Skeleton,64,Logistic Regression,1,0.770285038414214,1
+6,subject06,Skeleton,64,SVM (RBF),1,0.8720940239756464,1
+6,subject06,Skeleton,64,Random Forest,1,0.4749842433644724,0
+6,subject06,Skeleton,64,Gradient Boosting,1,0.38826444753371225,0
+6,subject06,Skeleton,64,MLP,1,0.9666011760646347,1
+6,subject06,Skeleton + Context,68,Logistic Regression,1,0.7977805576813937,1
+6,subject06,Skeleton + Context,68,SVM (RBF),1,0.8361937482525409,1
+6,subject06,Skeleton + Context,68,Random Forest,1,0.48707978673257896,0
+6,subject06,Skeleton + Context,68,Gradient Boosting,1,0.178795145820541,0
+6,subject06,Skeleton + Context,68,MLP,1,0.9928434813512063,1
+6,subject06,Skeleton + Physiological,69,Logistic Regression,1,0.9449877892701636,1
+6,subject06,Skeleton + Physiological,69,SVM (RBF),1,0.8901717860399294,1
+6,subject06,Skeleton + Physiological,69,Random Forest,1,0.5466114392322875,1
+6,subject06,Skeleton + Physiological,69,Gradient Boosting,1,0.3854175800319862,0
+6,subject06,Skeleton + Physiological,69,MLP,1,0.48935306448269045,0
+6,subject06,All Features,73,Logistic Regression,1,0.8664644201763831,1
+6,subject06,All Features,73,SVM (RBF),1,0.8532685652856302,1
+6,subject06,All Features,73,Random Forest,1,0.5231184524000945,1
+6,subject06,All Features,73,Gradient Boosting,1,0.07994312897224089,0
+6,subject06,All Features,73,MLP,1,0.4693334566177269,0
+7,subject07,Skeleton,64,Logistic Regression,0,0.069322343508973,0
+7,subject07,Skeleton,64,SVM (RBF),0,0.707384660370725,1
+7,subject07,Skeleton,64,Random Forest,0,0.5662078518363903,1
+7,subject07,Skeleton,64,Gradient Boosting,0,0.46145687782449574,0
+7,subject07,Skeleton,64,MLP,0,0.9999999720595943,1
+7,subject07,Skeleton + Context,68,Logistic Regression,0,0.12296058673652638,0
+7,subject07,Skeleton + Context,68,SVM (RBF),0,0.7051017607340592,1
+7,subject07,Skeleton + Context,68,Random Forest,0,0.600889144878247,1
+7,subject07,Skeleton + Context,68,Gradient Boosting,0,0.4767121614041688,0
+7,subject07,Skeleton + Context,68,MLP,0,0.9777852339234872,1
+7,subject07,Skeleton + Physiological,69,Logistic Regression,0,0.11740908901435125,0
+7,subject07,Skeleton + Physiological,69,SVM (RBF),0,0.7044724665900949,1
+7,subject07,Skeleton + Physiological,69,Random Forest,0,0.6293401806078837,1
+7,subject07,Skeleton + Physiological,69,Gradient Boosting,0,0.6114089071893192,1
+7,subject07,Skeleton + Physiological,69,MLP,0,0.9999938807421868,1
+7,subject07,All Features,73,Logistic Regression,0,0.17307151655586922,0
+7,subject07,All Features,73,SVM (RBF),0,0.6975254240085278,1
+7,subject07,All Features,73,Random Forest,0,0.6725666831253808,1
+7,subject07,All Features,73,Gradient Boosting,0,0.5901933066120946,1
+7,subject07,All Features,73,MLP,0,0.9999820490879169,1
+8,subject08,Skeleton,64,Logistic Regression,1,0.8019952323532786,1
+8,subject08,Skeleton,64,SVM (RBF),1,0.652378537162021,1
+8,subject08,Skeleton,64,Random Forest,1,0.7422054387179352,1
+8,subject08,Skeleton,64,Gradient Boosting,1,0.9554550424620696,1
+8,subject08,Skeleton,64,MLP,1,0.9929745150409626,1
+8,subject08,Skeleton + Context,68,Logistic Regression,1,0.8705579896990935,1
+8,subject08,Skeleton + Context,68,SVM (RBF),1,0.6345147730138306,1
+8,subject08,Skeleton + Context,68,Random Forest,1,0.6995251125330549,1
+8,subject08,Skeleton + Context,68,Gradient Boosting,1,0.9519384221061516,1
+8,subject08,Skeleton + Context,68,MLP,1,0.992551444180683,1
+8,subject08,Skeleton + Physiological,69,Logistic Regression,1,0.7752930411202004,1
+8,subject08,Skeleton + Physiological,69,SVM (RBF),1,0.6932571006359932,1
+8,subject08,Skeleton + Physiological,69,Random Forest,1,0.6748144006284948,1
+8,subject08,Skeleton + Physiological,69,Gradient Boosting,1,0.9580416966961632,1
+8,subject08,Skeleton + Physiological,69,MLP,1,0.9959907354710538,1
+8,subject08,All Features,73,Logistic Regression,1,0.8962740581424086,1
+8,subject08,All Features,73,SVM (RBF),1,0.6798700429992811,1
+8,subject08,All Features,73,Random Forest,1,0.6733469615317375,1
+8,subject08,All Features,73,Gradient Boosting,1,0.9519384221061516,1
+8,subject08,All Features,73,MLP,1,0.9986374271562318,1
+9,subject09,Skeleton,64,Logistic Regression,0,0.44326844778534363,0
+9,subject09,Skeleton,64,SVM (RBF),0,0.32929250209152805,0
+9,subject09,Skeleton,64,Random Forest,0,0.7422758510792966,1
+9,subject09,Skeleton,64,Gradient Boosting,0,0.9148464179510759,1
+9,subject09,Skeleton,64,MLP,0,0.999418955592003,1
+9,subject09,Skeleton + Context,68,Logistic Regression,0,0.4397301484408994,0
+9,subject09,Skeleton + Context,68,SVM (RBF),0,0.2793693387287518,0
+9,subject09,Skeleton + Context,68,Random Forest,0,0.7454929286827453,1
+9,subject09,Skeleton + Context,68,Gradient Boosting,0,0.9148464179510759,1
+9,subject09,Skeleton + Context,68,MLP,0,0.9999747603681213,1
+9,subject09,Skeleton + Physiological,69,Logistic Regression,0,0.6496125224914135,1
+9,subject09,Skeleton + Physiological,69,SVM (RBF),0,0.3059144292544315,0
+9,subject09,Skeleton + Physiological,69,Random Forest,0,0.7161841414356579,1
+9,subject09,Skeleton + Physiological,69,Gradient Boosting,0,0.9148464179510759,1
+9,subject09,Skeleton + Physiological,69,MLP,0,0.999613356105256,1
+9,subject09,All Features,73,Logistic Regression,0,0.6648962551629661,1
+9,subject09,All Features,73,SVM (RBF),0,0.25483186048024037,0
+9,subject09,All Features,73,Random Forest,0,0.7495924685409745,1
+9,subject09,All Features,73,Gradient Boosting,0,0.9148464179510759,1
+9,subject09,All Features,73,MLP,0,0.999915562821015,1
+10,subject10,Skeleton,64,Logistic Regression,1,0.5755311438354191,1
+10,subject10,Skeleton,64,SVM (RBF),1,0.8375916210651012,1
+10,subject10,Skeleton,64,Random Forest,1,0.5282887119105382,1
+10,subject10,Skeleton,64,Gradient Boosting,1,0.5057723596298157,1
+10,subject10,Skeleton,64,MLP,1,0.9996654408911427,1
+10,subject10,Skeleton + Context,68,Logistic Regression,1,0.8962424198728316,1
+10,subject10,Skeleton + Context,68,SVM (RBF),1,0.8242927981823203,1
+10,subject10,Skeleton + Context,68,Random Forest,1,0.5299633575674064,1
+10,subject10,Skeleton + Context,68,Gradient Boosting,1,0.8173875958836001,1
+10,subject10,Skeleton + Context,68,MLP,1,0.8189122688014431,1
+10,subject10,Skeleton + Physiological,69,Logistic Regression,1,0.8933323582851121,1
+10,subject10,Skeleton + Physiological,69,SVM (RBF),1,0.8448805034604516,1
+10,subject10,Skeleton + Physiological,69,Random Forest,1,0.5464970914568648,1
+10,subject10,Skeleton + Physiological,69,Gradient Boosting,1,0.4480798297732456,0
+10,subject10,Skeleton + Physiological,69,MLP,1,0.9121275555827871,1
+10,subject10,All Features,73,Logistic Regression,1,0.9726539978504178,1
+10,subject10,All Features,73,SVM (RBF),1,0.8326273463127535,1
+10,subject10,All Features,73,Random Forest,1,0.5663765403870371,1
+10,subject10,All Features,73,Gradient Boosting,1,0.7834621518524972,1
+10,subject10,All Features,73,MLP,1,0.9693437946249965,1
+11,subject11,Skeleton,64,Logistic Regression,1,0.9143774790604061,1
+11,subject11,Skeleton,64,SVM (RBF),1,0.7773907147397954,1
+11,subject11,Skeleton,64,Random Forest,1,0.6805125201033683,1
+11,subject11,Skeleton,64,Gradient Boosting,1,0.5314249102213291,1
+11,subject11,Skeleton,64,MLP,1,0.3092877288467,0
+11,subject11,Skeleton + Context,68,Logistic Regression,1,0.9572536214700252,1
+11,subject11,Skeleton + Context,68,SVM (RBF),1,0.7570729665050747,1
+11,subject11,Skeleton + Context,68,Random Forest,1,0.6403919630365464,1
+11,subject11,Skeleton + Context,68,Gradient Boosting,1,0.5131279587012013,1
+11,subject11,Skeleton + Context,68,MLP,1,0.9604570278632986,1
+11,subject11,Skeleton + Physiological,69,Logistic Regression,1,0.6743196506603312,1
+11,subject11,Skeleton + Physiological,69,SVM (RBF),1,0.8234087028697501,1
+11,subject11,Skeleton + Physiological,69,Random Forest,1,0.6759313784874701,1
+11,subject11,Skeleton + Physiological,69,Gradient Boosting,1,0.4973831717385828,0
+11,subject11,Skeleton + Physiological,69,MLP,1,0.29772065137165105,0
+11,subject11,All Features,73,Logistic Regression,1,0.8471913863273075,1
+11,subject11,All Features,73,SVM (RBF),1,0.7952094846461769,1
+11,subject11,All Features,73,Random Forest,1,0.653782028325152,1
+11,subject11,All Features,73,Gradient Boosting,1,0.5657648442909483,1
+11,subject11,All Features,73,MLP,1,0.977049302214287,1
+12,subject12,Skeleton,64,Logistic Regression,1,0.9481611244209992,1
+12,subject12,Skeleton,64,SVM (RBF),1,0.5264912311381337,1
+12,subject12,Skeleton,64,Random Forest,1,0.7644304818752924,1
+12,subject12,Skeleton,64,Gradient Boosting,1,0.978122406020707,1
+12,subject12,Skeleton,64,MLP,1,0.9999987903096023,1
+12,subject12,Skeleton + Context,68,Logistic Regression,1,0.9512856294252435,1
+12,subject12,Skeleton + Context,68,SVM (RBF),1,0.5746067681998461,1
+12,subject12,Skeleton + Context,68,Random Forest,1,0.7123199004603966,1
+12,subject12,Skeleton + Context,68,Gradient Boosting,1,0.9747028457116133,1
+12,subject12,Skeleton + Context,68,MLP,1,0.9999972586691825,1
+12,subject12,Skeleton + Physiological,69,Logistic Regression,1,0.7738101909300744,1
+12,subject12,Skeleton + Physiological,69,SVM (RBF),1,0.5719329145417095,1
+12,subject12,Skeleton + Physiological,69,Random Forest,1,0.7155210431028675,1
+12,subject12,Skeleton + Physiological,69,Gradient Boosting,1,0.9718952441770917,1
+12,subject12,Skeleton + Physiological,69,MLP,1,0.9999860508941657,1
+12,subject12,All Features,73,Logistic Regression,1,0.8938269556509918,1
+12,subject12,All Features,73,SVM (RBF),1,0.5951993303147661,1
+12,subject12,All Features,73,Random Forest,1,0.7104180115140263,1
+12,subject12,All Features,73,Gradient Boosting,1,0.9757648338312181,1
+12,subject12,All Features,73,MLP,1,0.9997085674896652,1
+13,subject13,Skeleton,64,Logistic Regression,0,0.7112732272922034,1
+13,subject13,Skeleton,64,SVM (RBF),0,0.6860097889625003,1
+13,subject13,Skeleton,64,Random Forest,0,0.709833565672921,1
+13,subject13,Skeleton,64,Gradient Boosting,0,0.8753885376893876,1
+13,subject13,Skeleton,64,MLP,0,0.9999999801686457,1
+13,subject13,Skeleton + Context,68,Logistic Regression,0,0.6989722030813404,1
+13,subject13,Skeleton + Context,68,SVM (RBF),0,0.6839233381932127,1
+13,subject13,Skeleton + Context,68,Random Forest,0,0.7104191180887303,1
+13,subject13,Skeleton + Context,68,Gradient Boosting,0,0.8797703968049084,1
+13,subject13,Skeleton + Context,68,MLP,0,0.9999999999913693,1
+13,subject13,Skeleton + Physiological,69,Logistic Regression,0,0.7055090599379532,1
+13,subject13,Skeleton + Physiological,69,SVM (RBF),0,0.6820385211192876,1
+13,subject13,Skeleton + Physiological,69,Random Forest,0,0.7631226361624961,1
+13,subject13,Skeleton + Physiological,69,Gradient Boosting,0,0.8917248258327466,1
+13,subject13,Skeleton + Physiological,69,MLP,0,0.7734255718853258,1
+13,subject13,All Features,73,Logistic Regression,0,0.721310488582035,1
+13,subject13,All Features,73,SVM (RBF),0,0.6879638556376538,1
+13,subject13,All Features,73,Random Forest,0,0.7254406089342834,1
+13,subject13,All Features,73,Gradient Boosting,0,0.8631283100166498,1
+13,subject13,All Features,73,MLP,0,0.999999999999081,1
+14,subject14,Skeleton,64,Logistic Regression,1,0.9659445801379987,1
+14,subject14,Skeleton,64,SVM (RBF),1,0.5734879330924442,1
+14,subject14,Skeleton,64,Random Forest,1,0.7408336389980582,1
+14,subject14,Skeleton,64,Gradient Boosting,1,0.9182572925594844,1
+14,subject14,Skeleton,64,MLP,1,0.9992156716593136,1
+14,subject14,Skeleton + Context,68,Logistic Regression,1,0.9729206784178291,1
+14,subject14,Skeleton + Context,68,SVM (RBF),1,0.5099569174849051,1
+14,subject14,Skeleton + Context,68,Random Forest,1,0.7748940648268022,1
+14,subject14,Skeleton + Context,68,Gradient Boosting,1,0.9476716149200889,1
+14,subject14,Skeleton + Context,68,MLP,1,0.9999214872575075,1
+14,subject14,Skeleton + Physiological,69,Logistic Regression,1,0.9722159584344918,1
+14,subject14,Skeleton + Physiological,69,SVM (RBF),1,0.5753018709258658,1
+14,subject14,Skeleton + Physiological,69,Random Forest,1,0.7541748881132677,1
+14,subject14,Skeleton + Physiological,69,Gradient Boosting,1,0.8984737559953294,1
+14,subject14,Skeleton + Physiological,69,MLP,1,0.9999935453964703,1
+14,subject14,All Features,73,Logistic Regression,1,0.980813972421724,1
+14,subject14,All Features,73,SVM (RBF),1,0.5074169000687077,1
+14,subject14,All Features,73,Random Forest,1,0.7598558853183516,1
+14,subject14,All Features,73,Gradient Boosting,1,0.9438167494753589,1
+14,subject14,All Features,73,MLP,1,0.9999526417334541,1
+15,subject15,Skeleton,64,Logistic Regression,1,0.25183580126036037,0
+15,subject15,Skeleton,64,SVM (RBF),1,0.7854443725002636,1
+15,subject15,Skeleton,64,Random Forest,1,0.5798974150487433,1
+15,subject15,Skeleton,64,Gradient Boosting,1,0.15721375779540434,0
+15,subject15,Skeleton,64,MLP,1,0.3037231926949894,0
+15,subject15,Skeleton + Context,68,Logistic Regression,1,0.2690983705843297,0
+15,subject15,Skeleton + Context,68,SVM (RBF),1,0.7520462312145292,1
+15,subject15,Skeleton + Context,68,Random Forest,1,0.5883291118413264,1
+15,subject15,Skeleton + Context,68,Gradient Boosting,1,0.15721375779540434,0
+15,subject15,Skeleton + Context,68,MLP,1,0.31238493378306903,0
+15,subject15,Skeleton + Physiological,69,Logistic Regression,1,0.22298637557250992,0
+15,subject15,Skeleton + Physiological,69,SVM (RBF),1,0.7714125478144838,1
+15,subject15,Skeleton + Physiological,69,Random Forest,1,0.6034876189395277,1
+15,subject15,Skeleton + Physiological,69,Gradient Boosting,1,0.15721375779540434,0
+15,subject15,Skeleton + Physiological,69,MLP,1,0.9852001065438059,1
+15,subject15,All Features,73,Logistic Regression,1,0.2572457126439245,0
+15,subject15,All Features,73,SVM (RBF),1,0.7308904702670008,1
+15,subject15,All Features,73,Random Forest,1,0.6068913845304585,1
+15,subject15,All Features,73,Gradient Boosting,1,0.15721375779540434,0
+15,subject15,All Features,73,MLP,1,0.8327904887922443,1
+16,subject16,Skeleton,64,Logistic Regression,0,0.8781130427617302,1
+16,subject16,Skeleton,64,SVM (RBF),0,0.89167180123341,1
+16,subject16,Skeleton,64,Random Forest,0,0.6091637052586523,1
+16,subject16,Skeleton,64,Gradient Boosting,0,0.9508359653869892,1
+16,subject16,Skeleton,64,MLP,0,0.0003756790882231338,0
+16,subject16,Skeleton + Context,68,Logistic Regression,0,0.9135442804215856,1
+16,subject16,Skeleton + Context,68,SVM (RBF),0,0.9064251513141746,1
+16,subject16,Skeleton + Context,68,Random Forest,0,0.6347369057766677,1
+16,subject16,Skeleton + Context,68,Gradient Boosting,0,0.9616712888182932,1
+16,subject16,Skeleton + Context,68,MLP,0,0.9978368893044484,1
+16,subject16,Skeleton + Physiological,69,Logistic Regression,0,0.8971074434875866,1
+16,subject16,Skeleton + Physiological,69,SVM (RBF),0,0.8882081099449911,1
+16,subject16,Skeleton + Physiological,69,Random Forest,0,0.6379525792566625,1
+16,subject16,Skeleton + Physiological,69,Gradient Boosting,0,0.9592487645608695,1
+16,subject16,Skeleton + Physiological,69,MLP,0,0.6473148523891785,1
+16,subject16,All Features,73,Logistic Regression,0,0.9324202459875991,1
+16,subject16,All Features,73,SVM (RBF),0,0.8979554193834632,1
+16,subject16,All Features,73,Random Forest,0,0.6413553951380556,1
+16,subject16,All Features,73,Gradient Boosting,0,0.9589228567138076,1
+16,subject16,All Features,73,MLP,0,0.02194269979069864,0
+17,subject17,Skeleton,64,Logistic Regression,0,0.9970137975341679,1
+17,subject17,Skeleton,64,SVM (RBF),0,0.4294590616545853,0
+17,subject17,Skeleton,64,Random Forest,0,0.8034543792703052,1
+17,subject17,Skeleton,64,Gradient Boosting,0,0.9708234341413,1
+17,subject17,Skeleton,64,MLP,0,0.9999999989940476,1
+17,subject17,Skeleton + Context,68,Logistic Regression,0,0.9961073758634098,1
+17,subject17,Skeleton + Context,68,SVM (RBF),0,0.44857340063167184,0
+17,subject17,Skeleton + Context,68,Random Forest,0,0.7814437454494405,1
+17,subject17,Skeleton + Context,68,Gradient Boosting,0,0.9748088739692747,1
+17,subject17,Skeleton + Context,68,MLP,0,0.9999999659069203,1
+17,subject17,Skeleton + Physiological,69,Logistic Regression,0,0.9946448522028746,1
+17,subject17,Skeleton + Physiological,69,SVM (RBF),0,0.39151727696352223,0
+17,subject17,Skeleton + Physiological,69,Random Forest,0,0.7546404366131534,1
+17,subject17,Skeleton + Physiological,69,Gradient Boosting,0,0.9708234341413,1
+17,subject17,Skeleton + Physiological,69,MLP,0,0.9999989677555409,1
+17,subject17,All Features,73,Logistic Regression,0,0.9955094395491817,1
+17,subject17,All Features,73,SVM (RBF),0,0.4060747531865223,0
+17,subject17,All Features,73,Random Forest,0,0.7446153313360091,1
+17,subject17,All Features,73,Gradient Boosting,0,0.9748088739692747,1
+17,subject17,All Features,73,MLP,0,0.9999974979004027,1
+18,subject18,Skeleton,64,Logistic Regression,1,0.3004998321021101,0
+18,subject18,Skeleton,64,SVM (RBF),1,0.7617343557303263,1
+18,subject18,Skeleton,64,Random Forest,1,0.5476169600527327,1
+18,subject18,Skeleton,64,Gradient Boosting,1,0.42112340884719557,0
+18,subject18,Skeleton,64,MLP,1,0.0002711427778658977,0
+18,subject18,Skeleton + Context,68,Logistic Regression,1,0.34865326767254873,0
+18,subject18,Skeleton + Context,68,SVM (RBF),1,0.7726305795249352,1
+18,subject18,Skeleton + Context,68,Random Forest,1,0.5174650323485541,1
+18,subject18,Skeleton + Context,68,Gradient Boosting,1,0.26517643003196256,0
+18,subject18,Skeleton + Context,68,MLP,1,0.0002453770174698791,0
+18,subject18,Skeleton + Physiological,69,Logistic Regression,1,0.1508076525683586,0
+18,subject18,Skeleton + Physiological,69,SVM (RBF),1,0.8062968500478394,1
+18,subject18,Skeleton + Physiological,69,Random Forest,1,0.5420695597142452,1
+18,subject18,Skeleton + Physiological,69,Gradient Boosting,1,0.49053211165056254,0
+18,subject18,Skeleton + Physiological,69,MLP,1,0.0002140983445189933,0
+18,subject18,All Features,73,Logistic Regression,1,0.19723085588237205,0
+18,subject18,All Features,73,SVM (RBF),1,0.8151235613666372,1
+18,subject18,All Features,73,Random Forest,1,0.5009822279243819,1
+18,subject18,All Features,73,Gradient Boosting,1,0.21386628089104592,0
+18,subject18,All Features,73,MLP,1,0.00012429729098958122,0
+19,subject19,Skeleton,64,Logistic Regression,0,0.4820088461717905,0
+19,subject19,Skeleton,64,SVM (RBF),0,0.8316527745354961,1
+19,subject19,Skeleton,64,Random Forest,0,0.696997383162525,1
+19,subject19,Skeleton,64,Gradient Boosting,0,0.8246652051638309,1
+19,subject19,Skeleton,64,MLP,0,0.982488151798536,1
+19,subject19,Skeleton + Context,68,Logistic Regression,0,0.5788350961841595,1
+19,subject19,Skeleton + Context,68,SVM (RBF),0,0.8111853627659926,1
+19,subject19,Skeleton + Context,68,Random Forest,0,0.6763943971525328,1
+19,subject19,Skeleton + Context,68,Gradient Boosting,0,0.7926326460614102,1
+19,subject19,Skeleton + Context,68,MLP,0,0.9913448564593779,1
+19,subject19,Skeleton + Physiological,69,Logistic Regression,0,0.6220333369801158,1
+19,subject19,Skeleton + Physiological,69,SVM (RBF),0,0.8140327804181788,1
+19,subject19,Skeleton + Physiological,69,Random Forest,0,0.6705573573643987,1
+19,subject19,Skeleton + Physiological,69,Gradient Boosting,0,0.853638444856429,1
+19,subject19,Skeleton + Physiological,69,MLP,0,0.9671758494936425,1
+19,subject19,All Features,73,Logistic Regression,0,0.6929770499269471,1
+19,subject19,All Features,73,SVM (RBF),0,0.7950053758430271,1
+19,subject19,All Features,73,Random Forest,0,0.6842857415658856,1
+19,subject19,All Features,73,Gradient Boosting,0,0.8488967622731194,1
+19,subject19,All Features,73,MLP,0,0.9180311141500702,1
+20,subject20,Skeleton,64,Logistic Regression,1,0.9917803935148354,1
+20,subject20,Skeleton,64,SVM (RBF),1,0.5299242215252685,1
+20,subject20,Skeleton,64,Random Forest,1,0.711267660228778,1
+20,subject20,Skeleton,64,Gradient Boosting,1,0.996689549218735,1
+20,subject20,Skeleton,64,MLP,1,0.9999999996986857,1
+20,subject20,Skeleton + Context,68,Logistic Regression,1,0.9537581924329823,1
+20,subject20,Skeleton + Context,68,SVM (RBF),1,0.6281537357198564,1
+20,subject20,Skeleton + Context,68,Random Forest,1,0.6923634766289434,1
+20,subject20,Skeleton + Context,68,Gradient Boosting,1,0.996689549218735,1
+20,subject20,Skeleton + Context,68,MLP,1,0.9999999937185924,1
+20,subject20,Skeleton + Physiological,69,Logistic Regression,1,0.9994242392688979,1
+20,subject20,Skeleton + Physiological,69,SVM (RBF),1,0.5118186313621356,1
+20,subject20,Skeleton + Physiological,69,Random Forest,1,0.6933722879744149,1
+20,subject20,Skeleton + Physiological,69,Gradient Boosting,1,0.996689549218735,1
+20,subject20,Skeleton + Physiological,69,MLP,1,0.9999999980902992,1
+20,subject20,All Features,73,Logistic Regression,1,0.9867076008003692,1
+20,subject20,All Features,73,SVM (RBF),1,0.6019756251861219,1
+20,subject20,All Features,73,Random Forest,1,0.7364767798943901,1
+20,subject20,All Features,73,Gradient Boosting,1,0.996689549218735,1
+20,subject20,All Features,73,MLP,1,0.9999997687683313,1
+21,subject21,Skeleton,64,Logistic Regression,1,0.014210589719425471,0
+21,subject21,Skeleton,64,SVM (RBF),1,0.6983712722151835,1
+21,subject21,Skeleton,64,Random Forest,1,0.6029016418282862,1
+21,subject21,Skeleton,64,Gradient Boosting,1,0.7578791318439121,1
+21,subject21,Skeleton,64,MLP,1,0.025383245754863202,0
+21,subject21,Skeleton + Context,68,Logistic Regression,1,0.0691977466582669,0
+21,subject21,Skeleton + Context,68,SVM (RBF),1,0.7191228355084379,1
+21,subject21,Skeleton + Context,68,Random Forest,1,0.5739399406191109,1
+21,subject21,Skeleton + Context,68,Gradient Boosting,1,0.7461128687563928,1
+21,subject21,Skeleton + Context,68,MLP,1,0.5200404402171347,1
+21,subject21,Skeleton + Physiological,69,Logistic Regression,1,0.0076292074661895555,0
+21,subject21,Skeleton + Physiological,69,SVM (RBF),1,0.7341305853037742,1
+21,subject21,Skeleton + Physiological,69,Random Forest,1,0.6208630466313683,1
+21,subject21,Skeleton + Physiological,69,Gradient Boosting,1,0.7632735899416496,1
+21,subject21,Skeleton + Physiological,69,MLP,1,1.5470819007464444e-05,0
+21,subject21,All Features,73,Logistic Regression,1,0.04658349481936649,0
+21,subject21,All Features,73,SVM (RBF),1,0.7543759803387289,1
+21,subject21,All Features,73,Random Forest,1,0.5959173494095635,1
+21,subject21,All Features,73,Gradient Boosting,1,0.7452964045117103,1
+21,subject21,All Features,73,MLP,1,0.9690782122333529,1
+22,subject22,Skeleton,64,Logistic Regression,1,0.5055929918824842,1
+22,subject22,Skeleton,64,SVM (RBF),1,0.8523748587797075,1
+22,subject22,Skeleton,64,Random Forest,1,0.467524510072287,0
+22,subject22,Skeleton,64,Gradient Boosting,1,0.0034015921574602043,0
+22,subject22,Skeleton,64,MLP,1,0.8233814838018534,1
+22,subject22,Skeleton + Context,68,Logistic Regression,1,0.21031899806442708,0
+22,subject22,Skeleton + Context,68,SVM (RBF),1,0.8543094321904637,1
+22,subject22,Skeleton + Context,68,Random Forest,1,0.44268387603350895,0
+22,subject22,Skeleton + Context,68,Gradient Boosting,1,0.0034015921574602043,0
+22,subject22,Skeleton + Context,68,MLP,1,0.37035310745425165,0
+22,subject22,Skeleton + Physiological,69,Logistic Regression,1,0.2480859213516814,0
+22,subject22,Skeleton + Physiological,69,SVM (RBF),1,0.8784831715209851,1
+22,subject22,Skeleton + Physiological,69,Random Forest,1,0.460334268270469,0
+22,subject22,Skeleton + Physiological,69,Gradient Boosting,1,0.0034015921574602043,0
+22,subject22,Skeleton + Physiological,69,MLP,1,0.6629441532254511,1
+22,subject22,All Features,73,Logistic Regression,1,0.06113153123173217,0
+22,subject22,All Features,73,SVM (RBF),1,0.8723095531881173,1
+22,subject22,All Features,73,Random Forest,1,0.4666350806471103,0
+22,subject22,All Features,73,Gradient Boosting,1,0.0034015921574602043,0
+22,subject22,All Features,73,MLP,1,0.005083854339451228,0
+23,subject23,Skeleton,64,Logistic Regression,0,0.010721681698266344,0
+23,subject23,Skeleton,64,SVM (RBF),0,0.7079871951345041,1
+23,subject23,Skeleton,64,Random Forest,0,0.533750715056151,1
+23,subject23,Skeleton,64,Gradient Boosting,0,0.8160854980155766,1
+23,subject23,Skeleton,64,MLP,0,0.007206058465103524,0
+23,subject23,Skeleton + Context,68,Logistic Regression,0,0.008214689532277117,0
+23,subject23,Skeleton + Context,68,SVM (RBF),0,0.7204555422532685,1
+23,subject23,Skeleton + Context,68,Random Forest,0,0.5252016460047962,1
+23,subject23,Skeleton + Context,68,Gradient Boosting,0,0.8160854980155766,1
+23,subject23,Skeleton + Context,68,MLP,0,5.208085004255065e-06,0
+23,subject23,Skeleton + Physiological,69,Logistic Regression,0,0.03744387281347074,0
+23,subject23,Skeleton + Physiological,69,SVM (RBF),0,0.706575049927109,1
+23,subject23,Skeleton + Physiological,69,Random Forest,0,0.5603825742506313,1
+23,subject23,Skeleton + Physiological,69,Gradient Boosting,0,0.8160854980155766,1
+23,subject23,Skeleton + Physiological,69,MLP,0,0.47761330955019815,0
+23,subject23,All Features,73,Logistic Regression,0,0.021297029431690602,0
+23,subject23,All Features,73,SVM (RBF),0,0.7256306313598332,1
+23,subject23,All Features,73,Random Forest,0,0.5175027979779051,1
+23,subject23,All Features,73,Gradient Boosting,0,0.8160854980155766,1
+23,subject23,All Features,73,MLP,0,0.5020278654334676,1
+24,subject24,Skeleton,64,Logistic Regression,0,0.9632447598317601,1
+24,subject24,Skeleton,64,SVM (RBF),0,0.5434317891142953,1
+24,subject24,Skeleton,64,Random Forest,0,0.7562966087128019,1
+24,subject24,Skeleton,64,Gradient Boosting,0,0.996689549218735,1
+24,subject24,Skeleton,64,MLP,0,0.9973034431261851,1
+24,subject24,Skeleton + Context,68,Logistic Regression,0,0.9960356400423043,1
+24,subject24,Skeleton + Context,68,SVM (RBF),0,0.553800155810223,1
+24,subject24,Skeleton + Context,68,Random Forest,0,0.7123456119524436,1
+24,subject24,Skeleton + Context,68,Gradient Boosting,0,0.996689549218735,1
+24,subject24,Skeleton + Context,68,MLP,0,0.9999943245334906,1
+24,subject24,Skeleton + Physiological,69,Logistic Regression,0,0.9769868640548768,1
+24,subject24,Skeleton + Physiological,69,SVM (RBF),0,0.5,1
+24,subject24,Skeleton + Physiological,69,Random Forest,0,0.7488457094016386,1
+24,subject24,Skeleton + Physiological,69,Gradient Boosting,0,0.996689549218735,1
+24,subject24,Skeleton + Physiological,69,MLP,0,0.9996841248582817,1
+24,subject24,All Features,73,Logistic Regression,0,0.9967480042005143,1
+24,subject24,All Features,73,SVM (RBF),0,0.5195531876745617,1
+24,subject24,All Features,73,Random Forest,0,0.7762350896379161,1
+24,subject24,All Features,73,Gradient Boosting,0,0.996689549218735,1
+24,subject24,All Features,73,MLP,0,0.9998961280623322,1
+25,subject25,Skeleton,64,Logistic Regression,1,0.7018706120317274,1
+25,subject25,Skeleton,64,SVM (RBF),1,0.8095848308775585,1
+25,subject25,Skeleton,64,Random Forest,1,0.485850195093471,0
+25,subject25,Skeleton,64,Gradient Boosting,1,0.3779542057057198,0
+25,subject25,Skeleton,64,MLP,1,0.9996153801267662,1
+25,subject25,Skeleton + Context,68,Logistic Regression,1,0.89410199355912,1
+25,subject25,Skeleton + Context,68,SVM (RBF),1,0.798386784694948,1
+25,subject25,Skeleton + Context,68,Random Forest,1,0.46685412996584724,0
+25,subject25,Skeleton + Context,68,Gradient Boosting,1,0.33115328090205476,0
+25,subject25,Skeleton + Context,68,MLP,1,1.987155778459431e-05,0
+25,subject25,Skeleton + Physiological,69,Logistic Regression,1,0.30949558115341924,0
+25,subject25,Skeleton + Physiological,69,SVM (RBF),1,0.8435825832283205,1
+25,subject25,Skeleton + Physiological,69,Random Forest,1,0.4398883039735749,0
+25,subject25,Skeleton + Physiological,69,Gradient Boosting,1,0.3749956548026361,0
+25,subject25,Skeleton + Physiological,69,MLP,1,0.015731729383595575,0
+25,subject25,All Features,73,Logistic Regression,1,0.753228575599998,1
+25,subject25,All Features,73,SVM (RBF),1,0.8342126601409142,1
+25,subject25,All Features,73,Random Forest,1,0.41525060818850096,0
+25,subject25,All Features,73,Gradient Boosting,1,0.41297306453092103,0
+25,subject25,All Features,73,MLP,1,0.8294082440883515,1
+26,subject26,Skeleton,64,Logistic Regression,0,0.9934805315501978,1
+26,subject26,Skeleton,64,SVM (RBF),0,0.5684439514501234,1
+26,subject26,Skeleton,64,Random Forest,0,0.7637143073244427,1
+26,subject26,Skeleton,64,Gradient Boosting,0,0.27771466932995403,0
+26,subject26,Skeleton,64,MLP,0,0.9999988602032244,1
+26,subject26,Skeleton + Context,68,Logistic Regression,0,0.9776256826084007,1
+26,subject26,Skeleton + Context,68,SVM (RBF),0,0.5762254996237643,1
+26,subject26,Skeleton + Context,68,Random Forest,0,0.7497420127001956,1
+26,subject26,Skeleton + Context,68,Gradient Boosting,0,0.26831365110086614,0
+26,subject26,Skeleton + Context,68,MLP,0,0.999821131573162,1
+26,subject26,Skeleton + Physiological,69,Logistic Regression,0,0.9962647858128492,1
+26,subject26,Skeleton + Physiological,69,SVM (RBF),0,0.5116193500385545,1
+26,subject26,Skeleton + Physiological,69,Random Forest,0,0.7967724292054921,1
+26,subject26,Skeleton + Physiological,69,Gradient Boosting,0,0.27640193464970114,0
+26,subject26,Skeleton + Physiological,69,MLP,0,0.999981702904264,1
+26,subject26,All Features,73,Logistic Regression,0,0.9851565704867715,1
+26,subject26,All Features,73,SVM (RBF),0,0.5435837361472203,1
+26,subject26,All Features,73,Random Forest,0,0.7846164316710706,1
+26,subject26,All Features,73,Gradient Boosting,0,0.2596952628271798,0
+26,subject26,All Features,73,MLP,0,0.9978793145448817,1
+27,subject27,Skeleton,64,Logistic Regression,1,0.7142744245125305,1
+27,subject27,Skeleton,64,SVM (RBF),1,0.5689150509651797,1
+27,subject27,Skeleton,64,Random Forest,1,0.7319534126449977,1
+27,subject27,Skeleton,64,Gradient Boosting,1,0.9599157805501369,1
+27,subject27,Skeleton,64,MLP,1,0.9838705472916428,1
+27,subject27,Skeleton + Context,68,Logistic Regression,1,0.25494248352267906,0
+27,subject27,Skeleton + Context,68,SVM (RBF),1,0.8043262640007707,1
+27,subject27,Skeleton + Context,68,Random Forest,1,0.6941737589946104,1
+27,subject27,Skeleton + Context,68,Gradient Boosting,1,0.909689789249596,1
+27,subject27,Skeleton + Context,68,MLP,1,0.006290079249092718,0
+27,subject27,Skeleton + Physiological,69,Logistic Regression,1,0.5660277661150265,1
+27,subject27,Skeleton + Physiological,69,SVM (RBF),1,0.6518747152542549,1
+27,subject27,Skeleton + Physiological,69,Random Forest,1,0.6248350093545796,1
+27,subject27,Skeleton + Physiological,69,Gradient Boosting,1,0.9603496024573803,1
+27,subject27,Skeleton + Physiological,69,MLP,1,0.9835383609349434,1
+27,subject27,All Features,73,Logistic Regression,1,0.10125875944106984,0
+27,subject27,All Features,73,SVM (RBF),1,0.8207667956518228,1
+27,subject27,All Features,73,Random Forest,1,0.6148749422892447,1
+27,subject27,All Features,73,Gradient Boosting,1,0.9096842747722577,1
+27,subject27,All Features,73,MLP,1,0.12015120490176247,0
+28,subject28,Skeleton,64,Logistic Regression,1,0.24880903080554806,0
+28,subject28,Skeleton,64,SVM (RBF),1,0.6967447767348883,1
+28,subject28,Skeleton,64,Random Forest,1,0.5881063450664197,1
+28,subject28,Skeleton,64,Gradient Boosting,1,0.7956173112651156,1
+28,subject28,Skeleton,64,MLP,1,0.9720143205065321,1
+28,subject28,Skeleton + Context,68,Logistic Regression,1,0.11088466857307105,0
+28,subject28,Skeleton + Context,68,SVM (RBF),1,0.6992297524214182,1
+28,subject28,Skeleton + Context,68,Random Forest,1,0.5868453189001314,1
+28,subject28,Skeleton + Context,68,Gradient Boosting,1,0.8294832858713216,1
+28,subject28,Skeleton + Context,68,MLP,1,0.9015502801045111,1
+28,subject28,Skeleton + Physiological,69,Logistic Regression,1,0.08775351880740495,0
+28,subject28,Skeleton + Physiological,69,SVM (RBF),1,0.7260175409248164,1
+28,subject28,Skeleton + Physiological,69,Random Forest,1,0.5448856870193916,1
+28,subject28,Skeleton + Physiological,69,Gradient Boosting,1,0.7852318771253429,1
+28,subject28,Skeleton + Physiological,69,MLP,1,0.22229525533142383,0
+28,subject28,All Features,73,Logistic Regression,1,0.052379984942553325,0
+28,subject28,All Features,73,SVM (RBF),1,0.728443225193222,1
+28,subject28,All Features,73,Random Forest,1,0.5211411727262213,1
+28,subject28,All Features,73,Gradient Boosting,1,0.799250256036636,1
+28,subject28,All Features,73,MLP,1,0.8803652380383573,1
+29,subject29,Skeleton,64,Logistic Regression,1,0.005168933748978275,0
+29,subject29,Skeleton,64,SVM (RBF),1,0.655992764359148,1
+29,subject29,Skeleton,64,Random Forest,1,0.30179206641754963,0
+29,subject29,Skeleton,64,Gradient Boosting,1,0.02511216945449619,0
+29,subject29,Skeleton,64,MLP,1,1.6214707030303632e-05,0
+29,subject29,Skeleton + Context,68,Logistic Regression,1,0.007448808518986929,0
+29,subject29,Skeleton + Context,68,SVM (RBF),1,0.6714971225346416,1
+29,subject29,Skeleton + Context,68,Random Forest,1,0.28555256199305507,0
+29,subject29,Skeleton + Context,68,Gradient Boosting,1,0.07095375474318602,0
+29,subject29,Skeleton + Context,68,MLP,1,7.450172979657373e-06,0
+29,subject29,Skeleton + Physiological,69,Logistic Regression,1,0.0022864699034662967,0
+29,subject29,Skeleton + Physiological,69,SVM (RBF),1,0.7474523226089835,1
+29,subject29,Skeleton + Physiological,69,Random Forest,1,0.2754315880930752,0
+29,subject29,Skeleton + Physiological,69,Gradient Boosting,1,0.03765795392816284,0
+29,subject29,Skeleton + Physiological,69,MLP,1,0.000912623440529939,0
+29,subject29,All Features,73,Logistic Regression,1,0.00449338435705319,0
+29,subject29,All Features,73,SVM (RBF),1,0.7473554551736601,1
+29,subject29,All Features,73,Random Forest,1,0.32277998782373185,0
+29,subject29,All Features,73,Gradient Boosting,1,0.059174167068671964,0
+29,subject29,All Features,73,MLP,1,1.4752066048013413e-05,0
+30,subject30,Skeleton,64,Logistic Regression,1,0.8737807809817433,1
+30,subject30,Skeleton,64,SVM (RBF),1,0.6714160366406137,1
+30,subject30,Skeleton,64,Random Forest,1,0.6140020702725417,1
+30,subject30,Skeleton,64,Gradient Boosting,1,0.9527125792611032,1
+30,subject30,Skeleton,64,MLP,1,0.9979713012605705,1
+30,subject30,Skeleton + Context,68,Logistic Regression,1,0.668857322396754,1
+30,subject30,Skeleton + Context,68,SVM (RBF),1,0.6896798983974698,1
+30,subject30,Skeleton + Context,68,Random Forest,1,0.5961421122134066,1
+30,subject30,Skeleton + Context,68,Gradient Boosting,1,0.9255807522268297,1
+30,subject30,Skeleton + Context,68,MLP,1,0.9999911268937326,1
+30,subject30,Skeleton + Physiological,69,Logistic Regression,1,0.9627951948480387,1
+30,subject30,Skeleton + Physiological,69,SVM (RBF),1,0.6688187934766896,1
+30,subject30,Skeleton + Physiological,69,Random Forest,1,0.5794844012301144,1
+30,subject30,Skeleton + Physiological,69,Gradient Boosting,1,0.9409255463961681,1
+30,subject30,Skeleton + Physiological,69,MLP,1,0.9934102004578631,1
+30,subject30,All Features,73,Logistic Regression,1,0.8933511557836141,1
+30,subject30,All Features,73,SVM (RBF),1,0.6965463077890488,1
+30,subject30,All Features,73,Random Forest,1,0.6137764468682237,1
+30,subject30,All Features,73,Gradient Boosting,1,0.9201555368833874,1
+30,subject30,All Features,73,MLP,1,0.986670018196193,1

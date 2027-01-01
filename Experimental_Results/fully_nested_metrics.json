@@ -1,0 +1,15 @@
+{
+  "n": 30,
+  "accuracy": 0.6,
+  "balanced_accuracy": 0.5,
+  "macro_f1": 0.48863636363636365,
+  "precision_high": 0.6666666666666666,
+  "recall_high": 0.8,
+  "roc_auc": 0.41500000000000004,
+  "TN": 2,
+  "FP": 8,
+  "FN": 4,
+  "TP": 16,
+  "selection_procedure": "4-fold subject-stratified inner CV; fresh inner Phase1 encoders; pooled inner ROC-AUC",
+  "outer_procedure": "30-fold LOSO; fold-specific Phase1 encoders"
+}
